@@ -10,7 +10,7 @@
 #include <cctype>
 #include "Trie.h"
 
-// What check() gives back
+// [Member 4]  What check() gives back
 class CheckResult
 {
 public:
@@ -26,6 +26,7 @@ private:
     Trie blacklist;
 
 public:
+    // [Member 4]  The blacklist: words starting with these are spam
     SpamFilter()
     {
         blacklist.insert("viagr", true);
@@ -142,7 +143,7 @@ public:
         return result;
     }
 
-    // For the search box: all learned words that start with 'prefix'
+    // [Member 2]  For the search box: all learned words that start with 'prefix'
     vector<string> search(string prefix) { return words.wordsStartingWith(prefix); }
     TrieNode* findWord(string word)       { return words.find(word); }
 };
